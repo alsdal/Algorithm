@@ -9,23 +9,21 @@ public class PG87946 {
 		System.out.println(solution(80, new int[][] { { 80, 20 }, { 50, 40 }, { 30, 10 } }));
 	}
 
-	static int answer;
 	static boolean[] visited;
+	static int answer = 0;
 
 	public static int solution(int k, int[][] dungeons) {
-		answer = 0;
 		visited = new boolean[dungeons.length];
-		dfs(k, 0, dungeons);
+		dfs(k, dungeons, 0);
 		return answer;
 	}
 
-	public static void dfs(int k, int depth, int[][] dungeons) {
-		answer = Math.max(answer, depth);
-
+	public static void dfs(int k, int[][] dungeons, int depth) {
+		answer = Math.max(depth, answer);
 		for (int i = 0; i < dungeons.length; i++) {
 			if (!visited[i] && k >= dungeons[i][0]) {
 				visited[i] = true;
-				dfs(k - dungeons[i][1], depth + 1, dungeons);
+				dfs(k - dungeons[i][1], dungeons, depth + 1);
 				visited[i] = false;
 			}
 		}
