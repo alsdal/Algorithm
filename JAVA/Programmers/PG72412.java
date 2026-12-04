@@ -27,16 +27,16 @@ public class PG72412 {
 
 	static Map<String, List<Integer>> map = new HashMap<>();
 
-	public static int[] solution(String[] info, String[] query) {
+	public int[] solution(String[] info, String[] query) {
 		int[] answer = new int[query.length];
 
-		// 지원자 정보 파싱, 키 생성, HashMap에 저장
+		// 지원자 정보 파싱, 키 생성
 		for (String s : info) {
 			String[] arr = s.split(" ");
 			makeKey(arr, 0, "");
 		}
 
-		// 점수 오름차순 정렬
+		// 지원자 점수 오름차순 정렬
 		for (List<Integer> list : map.values()) {
 			Collections.sort(list);
 		}
@@ -53,30 +53,26 @@ public class PG72412 {
 			}
 
 			List<Integer> list = map.get(key);
-			answer[i] = list.size() - lowerBound(list, score);
+			answer[i] = list.size() - lowerBound(key, list, score);
 		}
 
 		return answer;
 	}
 
-	// dfs로 가능한 모든 키 조합 생성
-	public static void makeKey(String[] arr, int depth, String key) {
-		if (depth == 4) {
+	public static void makeKey(String[] arr, int idx, String key) {
+		if (idx == 4) {
 			int score = Integer.parseInt(arr[4]);
-
 			if (!map.containsKey(key)) {
 				map.put(key, new ArrayList<>());
 			}
 			map.get(key).add(score);
 			return;
 		}
-
-		makeKey(arr, depth + 1, key + arr[depth]);
-		makeKey(arr, depth + 1, key + "-");
+		makeKey(arr, idx + 1, key + arr[idx]);
+		makeKey(arr, idx + 1, key + "-");
 	}
 
-	// lowerBound로 조건 만족하는 최소 인덱스 반환
-	public static int lowerBound(List<Integer> list, int score) {
+	public static int lowerBound(String key, List<Integer> list, int score) {
 		int left = 0;
 		int right = list.size();
 
@@ -89,6 +85,7 @@ public class PG72412 {
 				left = mid + 1;
 			}
 		}
+
 		return right;
 	}
 }
