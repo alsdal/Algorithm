@@ -27,7 +27,7 @@ public class PG72412 {
 
 	static Map<String, List<Integer>> map = new HashMap<>();
 
-	public int[] solution(String[] info, String[] query) {
+	public static int[] solution(String[] info, String[] query) {
 		int[] answer = new int[query.length];
 
 		// 지원자 정보 파싱, 키 생성
