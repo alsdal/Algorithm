@@ -4,8 +4,7 @@
 링크 : https://school.programmers.co.kr/learn/courses/30/lessons/131701
 */
 
-import java.util.HashSet;
-import java.util.Set;
+import java.util.*;
 
 public class PG131701 {
 	public static void main(String[] args) {
@@ -28,7 +27,7 @@ public class PG131701 {
 			pfx[i + 1] = pfx[i] + arr[i];
 		}
 
-		// 길이 k인 부분 수열 구하기
+		// 부분수열 구하기
 		Set<Integer> set = new HashSet<>();
 		for (int k = 1; k <= n; k++) {
 			for (int i = 0; i < n; i++) {
@@ -37,7 +36,6 @@ public class PG131701 {
 			}
 		}
 
-		// 부분 수열의 개수 반환
 		return set.size();
 	}
 }
