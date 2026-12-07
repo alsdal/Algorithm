@@ -18,9 +18,10 @@ public class PG64065 {
 	}
 
 	public static int[] solution(String s) {
-		// 양끝 중괄호 제거, 문자열 분리
+		// 문자열 파싱
 		s = s.substring(2, s.length() - 2);
 		String[] str = s.split("\\},\\{");
+		// 2차원 배열 변환
 		String[][] numbers = new String[str.length][];
 		for (int i = 0; i < str.length; i++) {
 			numbers[i] = str[i].split(",");
@@ -35,10 +36,10 @@ public class PG64065 {
 		});
 
 		int[] answer = new int[numbers.length];
-		int idx = 0; // 정답 배열 인덱스
+		int idx = 0;
 		Set<Integer> set = new HashSet<>();
 
-		// 중복 아닌 경우 정답 배열에 추가
+		// 정답 계산
 		for (String[] group : numbers) {
 			for (String num : group) {
 				int n = Integer.parseInt(num);
