@@ -7,39 +7,36 @@
 import java.util.*;
 
 public class PG42587 {
-	public int solution(int[] priorities, int location) {
+	public static int solution(int[] priorities, int location) {
+		// 프로세스 인덱스 큐에 삽입
 		Queue<Integer> queue = new LinkedList<>();
-
 		for (int i = 0; i < priorities.length; i++) {
 			queue.offer(i);
 		}
 
-		int order = 0;
-
+		int cnt = 0;
 		while (!queue.isEmpty()) {
-			int curIdx = queue.poll();
-			int priority = priorities[curIdx];
+			int cur = queue.poll();
 			boolean hasHigher = false;
 
-			// 현재 프로세스보다 높은 프로세스 있는지 확인
-			for (int idx : queue) {
-				if (priority < priorities[idx]) {
+			// 우선순위가 더 높은 프로세스 확인
+			for (int i : queue) {
+				if (priorities[i] > priorities[cur]) {
 					hasHigher = true;
 					break;
 				}
 			}
 
-			// 현재 프로세스의 우선순위가 낮은 경우 큐에 다시 넣기
+			// 큐에 다시 넣기
 			if (hasHigher) {
-				queue.offer(curIdx);
+				queue.offer(cur);
+				continue;
 			}
-			// 현재 프로세스 실행
-			else {
-				order++;
-				// 실행된 프로세스가 구하고자 하는 프로세스인 경우
-				if (curIdx == location) {
-					return order;
-				}
+
+			// 실행 횟수 계산
+			cnt++;
+			if (cur == location) {
+				return cnt;
 			}
 		}
 
