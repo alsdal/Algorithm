@@ -15,33 +15,27 @@ public class PG84512 {
 		System.out.println(solution("EIO"));
 	}
 
-	// 모음 사전
-	static List<String> dictionary = new ArrayList<>();
-
-	// 모음 순서대로 저장
+	static List<String> dict = new ArrayList<>();
 	static String[] vowels = { "A", "E", "I", "O", "U" };
 
 	public static int solution(String word) {
-		// dfs로 사전순 단어 저장
 		dfs("");
-
-		// 인덱스 출력
-		return dictionary.indexOf(word) + 1;
+		return dict.indexOf(word) + 1;
 	}
 
-	public static void dfs(String s) {
-		if (s.length() > 5) {
+	public static void dfs(String str) {
+		if (str.length() > 5) {
 			return;
 		}
 
-		// 현재 단어 저장
-		if (!s.equals("")) {
-			dictionary.add(s);
+		// 사전에 단어 추가
+		if (!str.equals("")) {
+			dict.add(str);
 		}
 
-		// 모음 순서대로 붙이기
+		// 모음 붙이기
 		for (String v : vowels) {
-			dfs(s + v);
+			dfs(str + v);
 		}
 	}
 }
