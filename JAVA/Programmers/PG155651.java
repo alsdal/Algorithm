@@ -15,43 +15,43 @@ public class PG155651 {
 	}
 
 	public static int solution(String[][] book_time) {
-		int[][] bookings = new int[book_time.length][2];
-
-		// 시간 String -> int 변환
+		// 청소시간 10분 추가하여 int배열로 변환
+		int[][] book_minutes = new int[book_time.length][2];
 		for (int i = 0; i < book_time.length; i++) {
-			bookings[i][0] = toMinutes(book_time[i][0]);
-			bookings[i][1] = toMinutes(book_time[i][1]) + 10;
+			book_minutes[i][0] = toMinutes(book_time[i][0]);
+			book_minutes[i][1] = toMinutes(book_time[i][1]) + 10;
 		}
 
-		// 시작 시간 순 정렬
-		Arrays.sort(bookings, new Comparator<int[]>() {
+		// 대실 시작 시간 순 정렬
+		Arrays.sort(book_minutes, new Comparator<int[]>() {
 			@Override
 			public int compare(int[] a, int[] b) {
 				return Integer.compare(a[0], b[0]);
 			}
 		});
 
-		// 방별 퇴실 시간 저장
+		// 끝나는 시간 기준 우선순위큐 저장
 		PriorityQueue<Integer> pq = new PriorityQueue<>();
-		for (int booking[] : bookings) {
+		for (int[] booking : book_minutes) {
 			int start = booking[0];
 			int end = booking[1];
 
-			// 방 재사용 가능
-			if (!pq.isEmpty()) {
-				if (pq.peek() <= start) {
-					pq.poll();
-				}
+			// 객실 재사용 가능한 경우 기존 객실 빼기
+			if (!pq.isEmpty() && pq.peek() <= start) {
+				pq.poll();
 			}
-			// 방 추가
+			// 객실 추가
 			pq.offer(end);
 		}
+
 		return pq.size();
 	}
 
+	// 시간 문자열 -> 분으로 변환
 	public static int toMinutes(String time) {
-		// 시간 파싱
 		String[] t = time.split(":");
-		return Integer.parseInt(t[0]) * 60 + Integer.parseInt(t[1]);
+		int h = Integer.parseInt(t[0]);
+		int m = Integer.parseInt(t[1]);
+		return h * 60 + m;
 	}
 }
