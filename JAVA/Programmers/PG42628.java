@@ -24,18 +24,17 @@ public class PG42628 {
 		PriorityQueue<Integer> minPQ = new PriorityQueue<>();
 		PriorityQueue<Integer> maxPQ = new PriorityQueue<>(Collections.reverseOrder());
 
-		for (String operation : operations) {
-			// 명령어 입력
-			String[] s = operation.split(" ");
-			String command = s[0];
+		for (String op : operations) {
+			// 명령어 파싱
+			String[] s = op.split(" ");
+			String cmd = s[0];
 			int num = Integer.parseInt(s[1]);
 
 			// 삽입
-			if (command.equals("I")) {
+			if (cmd.equals("I")) {
 				minPQ.offer(num);
 				maxPQ.offer(num);
 			}
-
 			// 삭제
 			else {
 				if (minPQ.isEmpty()) {
@@ -47,7 +46,6 @@ public class PG42628 {
 					int max = maxPQ.poll();
 					minPQ.remove(max);
 				}
-
 				// 최솟값 삭제
 				else {
 					int min = minPQ.poll();
@@ -55,9 +53,12 @@ public class PG42628 {
 				}
 			}
 		}
+
+		// 결과 반환
 		if (minPQ.isEmpty()) {
 			return new int[] { 0, 0 };
 		}
+
 		return new int[] { maxPQ.peek(), minPQ.peek() };
 	}
 }
