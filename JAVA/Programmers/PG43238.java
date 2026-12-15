@@ -4,31 +4,33 @@
 링크 : https://school.programmers.co.kr/learn/courses/30/lessons/43238
 */
 
-import java.util.Arrays;
-
 public class PG43238 {
 	public static void main(String[] args) {
 		System.out.println(solution(6, new int[] { 7, 10 }));
 	}
 
 	public static long solution(int n, int[] times) {
-		// 심사 시간순 정렬
-		Arrays.sort(times);
+		// 최대 시간 계산
+		int maxTime = 0;
+		for (int time : times) {
+			maxTime = Math.max(maxTime, time);
+		}
 
-		// 최소, 최대 시간
-		long left = times[0];
-		long right = (long) times[times.length - 1] * n;
+		// 최소, 최대 시간 설정
+		long left = 0;
+		long right = (long) maxTime * n;
 
+		// 시간 기준 이분탐색
 		while (left < right) {
 			long mid = (left + right) / 2;
 
-			// 심사 가능 사람 수 계산
+			// 심사 가능 인원 계산
 			long cnt = 0;
-			for (int t : times) {
-				cnt += mid / t;
+			for (int time : times) {
+				cnt += mid / time;
 			}
 
-			// lower bound 탐색
+			// lower bound 이분탐색
 			if (cnt >= n) {
 				right = mid;
 			} else {
@@ -36,6 +38,6 @@ public class PG43238 {
 			}
 		}
 
-		return right;
+		return left;
 	}
 }
