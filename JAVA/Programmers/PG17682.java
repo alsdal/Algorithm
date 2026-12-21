@@ -13,56 +13,54 @@ public class PG17682 {
 
 	public static int solution(String dartResult) {
 		List<Integer> scores = new ArrayList<>();
-		int score = 0;
+		int num = 0;
 
 		for (int i = 0; i < dartResult.length(); i++) {
-			char cur = dartResult.charAt(i);
-
+			char c = dartResult.charAt(i);
 			// 점수
-			if (Character.isDigit(cur)) {
+			if (Character.isDigit(c)) {
 				// 10 예외처리
-				if (cur == '1' && i < dartResult.length() - 1 && dartResult.charAt(i + 1) == '0') {
-					score = 10;
+				if (c == '1' && i < dartResult.length() - 1 && dartResult.charAt(i + 1) == '0') {
+					num = 10;
 					i++;
+				} else {
+					num = c - '0';
+				}
+			}
+			// 보너스
+			else if (c == 'S' || c == 'D' || c == 'T') {
+				// 보너스 계산
+				if (c == 'S') {
+					num = (int) Math.pow(num, 1);
+				} else if (c == 'D') {
+					num = (int) Math.pow(num, 2);
+				} else {
+					num = (int) Math.pow(num, 3);
 				}
 				// 점수 저장
-				else {
-					score = cur - '0';
-				}
+				scores.add(num);
 			}
-
-			// 보너스
-			else if (cur == 'S' || cur == 'D' || cur == 'T') {
-				if (cur == 'S') {
-					score = (int) Math.pow(score, 1);
-				} else if (cur == 'D') {
-					score = (int) Math.pow(score, 2);
-				} else if (cur == 'T') {
-					score = (int) Math.pow(score, 3);
-				}
-				scores.add(score);
-			}
-
 			// 옵션
-			if (cur == '*' || cur == '#') {
+			else if (c == '*' || c == '#') {
 				int lastIdx = scores.size() - 1;
-				if (cur == '*') {
-					// 현재 점수 계산
+				// 스타상
+				if (c == '*') {
 					scores.set(lastIdx, scores.get(lastIdx) * 2);
-					// 직전 점수 계산
 					if (lastIdx > 0) {
 						scores.set(lastIdx - 1, scores.get(lastIdx - 1) * 2);
 					}
-				} else if (cur == '#') {
+				}
+				// 아차상
+				else {
 					scores.set(lastIdx, scores.get(lastIdx) * -1);
 				}
 			}
 		}
 
-		// 점수 합계 계산
+		// 점수 합산
 		int answer = 0;
-		for (int i : scores) {
-			answer += i;
+		for (int score : scores) {
+			answer += score;
 		}
 		return answer;
 	}
