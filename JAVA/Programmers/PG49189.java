@@ -15,11 +15,11 @@ public class PG49189 {
 	static int[] dist;
 
 	public static int solution(int n, int[][] edge) {
-		// 거리 배열 초기화
+		// 거리배열 초기화
 		dist = new int[n + 1];
 		Arrays.fill(dist, -1);
 
-		// 인접 리스트 초기화
+		// 그래프 초기화
 		graph = new ArrayList<>();
 		for (int i = 0; i <= n; i++) {
 			graph.add(new ArrayList<>());
@@ -29,9 +29,10 @@ public class PG49189 {
 			graph.get(e[1]).add(e[0]);
 		}
 
+		// bfs 수행
 		bfs(1);
 
-		// 최대 거리 계산
+		// 가장 멀리 떨어진 거리 계산
 		int maxDist = 0;
 		for (int d : dist) {
 			maxDist = Math.max(maxDist, d);
@@ -40,7 +41,7 @@ public class PG49189 {
 		// 가장 멀리 떨어진 노드 개수 세기
 		int cnt = 0;
 		for (int d : dist) {
-			if (maxDist == d) {
+			if (d == maxDist) {
 				cnt++;
 			}
 		}
@@ -49,12 +50,11 @@ public class PG49189 {
 
 	public static void bfs(int v) {
 		Queue<Integer> queue = new LinkedList<>();
-		dist[v] = 0;
 		queue.offer(v);
+		dist[v] = 0;
 
 		while (!queue.isEmpty()) {
 			int cur = queue.poll();
-
 			for (int next : graph.get(cur)) {
 				if (dist[next] == -1) {
 					queue.offer(next);
