@@ -21,26 +21,26 @@ public class PG64065 {
 		// 문자열 파싱
 		s = s.substring(2, s.length() - 2);
 		String[] str = s.split("\\},\\{");
+
 		// 2차원 배열 변환
-		String[][] numbers = new String[str.length][];
+		String[][] arr = new String[str.length][];
 		for (int i = 0; i < str.length; i++) {
-			numbers[i] = str[i].split(",");
+			arr[i] = str[i].split(",");
 		}
 
-		// 집합 길이순 정렬
-		Arrays.sort(numbers, new Comparator<String[]>() {
+		// 집합 크기 순 정렬
+		Arrays.sort(arr, new Comparator<String[]>() {
 			@Override
 			public int compare(String[] a, String[] b) {
 				return Integer.compare(a.length, b.length);
 			}
 		});
 
-		int[] answer = new int[numbers.length];
-		int idx = 0;
+		// 튜플 배열에 담기
 		Set<Integer> set = new HashSet<>();
-
-		// 정답 계산
-		for (String[] group : numbers) {
+		int[] answer = new int[arr.length];
+		int idx = 0;
+		for (String[] group : arr) {
 			for (String num : group) {
 				int n = Integer.parseInt(num);
 				if (set.add(n)) {
@@ -48,7 +48,6 @@ public class PG64065 {
 				}
 			}
 		}
-
 		return answer;
 	}
 }
