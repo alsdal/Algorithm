@@ -8,21 +8,22 @@ import java.util.Arrays;
 
 public class PG43236 {
 	public int solution(int distance, int[] rocks, int n) {
-		int answer = 0;
-
+		// 거리 오름차순 정렬
 		Arrays.sort(rocks);
 
 		int left = 1;
 		int right = distance;
 
-		while (left <= right) {
-			int mid = (left + right) / 2;
+		// 거리 기준 이분탐색
+		while (left < right) {
+			int mid = (left + right + 1) / 2;
 
-			int removed = 0; // 제거한 바위 수
-			int prev = 0; // 이전 바위 위치
+			int removed = 0;
+			int prev = 0;
 
-			// 거리가 mid보다 작으면 바위 제거
+			// 제거한 바위 개수 세기
 			for (int rock : rocks) {
+				// mid보다 거리 작은 바위 제거
 				if (rock - prev < mid) {
 					removed++;
 				} else {
@@ -30,19 +31,18 @@ public class PG43236 {
 				}
 			}
 
-			// 마지막 바위와 도착점 사이 거리 확인
+			// 마지막 바위 거리 계산
 			if (distance - prev < mid) {
 				removed++;
 			}
 
 			// mid 조정
 			if (removed <= n) {
-				answer = mid;
-				left = mid + 1;
+				left = mid;
 			} else {
 				right = mid - 1;
 			}
 		}
-		return answer;
+		return left;
 	}
 }
